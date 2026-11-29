@@ -16,12 +16,15 @@ if [[ ! "$index" =~ ^[0-9]+$ ]]; then
     exit 1
 fi
 
-echo "Vaild index: $line"
+echo "Vaild index: $index"
+((index++))
 
 raw_list = $(dojo list)
 read -r -a list <<< "$raw_list"
-if [[ (index + 1) > "$list[@]" ]]; then
+if [[ $index > $list[@] ]]; then
     echo "You have reached the end of this section! Go to the next and run this command with the arg 'init' to reset the index to 0!"
     exit 0
 fi
-$(dojo start $list[index + 1])
+$(dojo start $list[index])
+: > dojo-index
+echo "$index" > dojo-index
