@@ -11,8 +11,9 @@ if [[ "$1" == "init" ]]; then
 fi
 
 read -r line < "dojo-index"
-if [[ "$line" =~ ^[0-9]+$ ]]; then
-    echo "Vaild index: $line"
-else
+if [[ ! "$line" =~ ^[0-9]+$ ]]; then
     echo "Invaild index; try running this command with args 'init [index]'"
+    exit 1
 fi
+
+echo "Vaild index: $line"
