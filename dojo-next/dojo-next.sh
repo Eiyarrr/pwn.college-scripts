@@ -25,11 +25,9 @@ if [[ $index -ge ${#list[@]} ]]; then
     exit 0
 fi
 
-((index++))
-echo "$index" > dojo-index
-((index--))
+echo "$((index+1))" > dojo-index
 
 echo "Waiting for 1 second for changes to be saved before starting"
 sleep(1)
 
-dojo start "${list[]}"
+dojo start "${list[$index]}"
