@@ -10,10 +10,18 @@ if [[ "$1" == "init" ]]; then
     exit 0
 fi
 
-read -r line < "dojo-index"
-if [[ ! "$line" =~ ^[0-9]+$ ]]; then
+read -r index < "dojo-index"
+if [[ ! "$index" =~ ^[0-9]+$ ]]; then
     echo "Invaild index; try running this command with args 'init [index]'"
     exit 1
 fi
 
 echo "Vaild index: $line"
+
+raw_list = $(dojo list)
+read -r -a list <<< "$raw_list"
+if [[ (index + 1) > "$list[@]" ]]; then
+    echo "You have reached the end of this section! Go to the next and run this command with the arg 'init' to reset the index to 0!"
+    exit 0
+fi
+$(dojo start $list[index + 1])
