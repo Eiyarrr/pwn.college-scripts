@@ -2,6 +2,8 @@
 dojo() {
     if [ "$1" = "next" ]; then
         shift
-        ~/dojo-next.sh "$@"
+        ~/scripts/dojo-next.sh "$@"
+    else
+        command dojo "$@"
     fi
 }
