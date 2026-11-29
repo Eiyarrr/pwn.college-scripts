@@ -1,1 +1,1 @@
-alias asm="scripts/asm.sh"
+alias asm="~/scripts/asm.sh"
