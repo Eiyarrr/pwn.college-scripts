@@ -28,6 +28,6 @@ fi
 echo "$((index+1))" > dojo-index
 
 echo "Waiting for 1 second for changes to be saved before starting"
-sleep(1)
+sleep 1s
 
 dojo start "${list[$index]}"
