@@ -2,13 +2,13 @@
 
 history -a
 last_cmd=$(tail -n 1 ~/.bash_history)
-output=$(eval $last_cmd)
+output=$(eval "$last_cmd")
 
 while IFS= read -r line; do
     if [[ "$line" == *"pwn.college{"* ]]; then
         flag=$(grep -oE 'pwn\.college\{[^}]+\}' <<< "$line")
-        "dojo submit" $flag
-        return
+        dojo submit $flag
+        exit 0
     fi
 done <<< "$output"
 
