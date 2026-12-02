@@ -1,1 +1,1 @@
-alias submit="~/scripts/dojo-submit"
+alias submit="~/scripts/dojo-submit.sh"
