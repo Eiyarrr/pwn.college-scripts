@@ -1,7 +1,7 @@
 #!/bin/bash
 
 history -a
-last_cmd=$(tail -n 2 ~/.bash_history | head -n 1)
+last_cmd=$(tail -n 1 ~/.bash_history)
 output=$(eval "$last_cmd")
 
 while IFS= read -r line; do
