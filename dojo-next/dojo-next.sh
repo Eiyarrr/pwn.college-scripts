@@ -1,15 +1,17 @@
 #!/bin/bash
 
+INDEX_FILE="$HOME/dojo-index"
+
 if [[ "$1" == "init" ]]; then
     if [[ $2 ]]; then
-        echo "$2" > dojo-index
+        echo "$2" > $INDEX_FILE
     else
-        echo "0" > dojo-index
+        echo "0" > $INDEX_FILE
     fi
     exit 0
 fi
 
-read -r index < "dojo-index"
+read -r index < "$INDEX_FILE"
 if [[ ! "$index" =~ ^[0-9]+$ ]]; then
     echo "Invalid index; try running this command with args 'init [index]'"
     exit 1
@@ -25,7 +27,7 @@ if [[ $index -ge ${#list[@]} ]]; then
     exit 0
 fi
 
-echo "$((index+1))" > dojo-index
+echo "$((index+1))" > $INDEX_FILE
 
 echo "Waiting for 1 second for changes to be saved before starting"
 sleep 1s
