@@ -4,6 +4,7 @@ When first using these scripts you may run into a problem: `.bashrc` doesn't sou
 echo "[[ -f ~/.bashrc ]] && source ~/.bashrc" >> .bash_profile
 ```
 The above command will source your `.bashrc` on startup, allowing your aliases to work properly!
+I would also highly suggest creating a `scripts` directory to group the scripts together and to not pollute the home directory.
 
 # CUSTOM DOJO COMMANDS
 - **dojo next**: initialize with `dojo next init [index]` where `index` is the challenge within your module you are at numerically (0 based). To see where you are at, you can use `dojo list` and find your current challenge and simply count from the left.

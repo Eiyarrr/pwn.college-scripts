@@ -1,6 +1,6 @@
 #!/bin/bash
 
-INDEX_FILE="$HOME/dojo-index"
+INDEX_FILE="$HOME/scripts/dojo-index"
 
 if [[ "$1" == "init" ]]; then
     if [[ $2 ]]; then
