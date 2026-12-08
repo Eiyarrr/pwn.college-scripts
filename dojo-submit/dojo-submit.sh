@@ -13,6 +13,7 @@ while IFS= read -r line; do
 
         errorSolve='${DOJO_API}/dojos/${dojo}/${module}/${challenge}/solve'
         cleanSolve="Successfully solved the challenge!"
+        alreadySolved="Challenge has already been solved!"
         while IFS= read -r line; do
             if grep -Fq "$errorSolve" <<< "$line"; then
                 echo "Challenge solved!"
@@ -20,12 +21,21 @@ while IFS= read -r line; do
                     "$DOJO_NEXT"
                     exit 0
                 fi
+                exit 0
             elif grep -Fq "$cleanSolve" <<< "$line"; then
                 echo "Challenge solved!"
                 if [[ -x "$DOJO_NEXT" ]]; then
                     "$DOJO_NEXT"
                     exit 0
                 fi
+                exit 0
+            elif grep -Fq "$alreadySolved" <<< "$line"; then
+                echo "Challenge solved!"
+                if [[ -x "$DOJO_NEXT" ]]; then
+                    "$DOJO_NEXT"
+                    exit 0
+                fi
+                exit 0
             fi
         done <<< "$dsout"
         echo "Could not verify if challenge was solved."
