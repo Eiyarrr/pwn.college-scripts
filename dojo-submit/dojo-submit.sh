@@ -1,5 +1,7 @@
 #!/bin/bash
 
+DOJO_NEXT="$HOME/scripts/dojo-next.sh"
+
 history -a
 last_cmd=$(tail -n 1 ~/.bash_history)
 output=$(eval "$last_cmd")
@@ -14,11 +16,16 @@ while IFS= read -r line; do
         while IFS= read -r line; do
             if grep -Fq "$errorSolve" <<< "$line"; then
                 echo "Challenge solved!"
-                exit 0
-            fi
-            if grep -Fq "$cleanSolve" <<< "$line"; then
+                if [[ -x "$DOJO_NEXT" ]]; then
+                    "$DOJO_NEXT"
+                    exit 0
+                fi
+            elif grep -Fq "$cleanSolve" <<< "$line"; then
                 echo "Challenge solved!"
-                exit 0
+                if [[ -x "$DOJO_NEXT" ]]; then
+                    "$DOJO_NEXT"
+                    exit 0
+                fi
             fi
         done <<< "$dsout"
         echo "Could not verify if challenge was solved."
