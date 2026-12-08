@@ -17,7 +17,7 @@ if [[ ! "$index" =~ ^[0-9]+$ ]]; then
     exit 1
 fi
 
-echo "Valid index: $index"
+((index++))
 
 raw_list=$(dojo list)
 read -r -a list <<< "$raw_list"
@@ -27,7 +27,7 @@ if [[ $index -ge ${#list[@]} ]]; then
     exit 0
 fi
 
-echo "$((index+1))" > $INDEX_FILE
+echo "$index" > $INDEX_FILE
 
 echo "Waiting for 1 second for changes to be saved before starting"
 sleep 1s
